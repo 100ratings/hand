@@ -2,10 +2,10 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hand Trick Controller</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Hand</title>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="app.js?v=2" defer></script>
 </head>
 <body>
 
@@ -25,8 +25,8 @@
       id="selectionHotspot"
       class="hotspot selection-hotspot"
       type="button"
-      aria-label="Abrir seleÃ§Ã£o"
-      title="Abrir seleÃ§Ã£o"
+      aria-label="Abrir seleção"
+      title="Abrir seleção"
     ></button>
 
     <span class="local-label">LOCAL</span>
@@ -46,14 +46,14 @@
   </section>
 
   <!-- Tela 3: truque -->
-  <section id="screen3" class="screen" aria-label="Truque da mÃ£o">
+  <section id="screen3" class="screen" aria-label="Truque da mão">
     <img id="card" class="card" alt="" draggable="false">
 
     <img
       id="hand"
       class="hand"
       src="assets/hand.png"
-      alt="MÃ£o"
+      alt="Mão"
       draggable="false"
     >
 
@@ -73,26 +73,22 @@
     <div class="modal-content">
 
       <div id="mainOptions">
-        <h1>SELECTION SCREEN</h1>
+        <h1>SELEÇÃO</h1>
 
         <button class="main-option" data-open="cardsPanel" type="button">
-          PLAYING CARDS
+          BARALHO
         </button>
 
         <button class="main-option" data-open="espPanel" type="button">
-          ESP CARDS
-        </button>
-
-        <button class="main-option" data-open="objectsPanel" type="button">
-          OBJECTS
+          CARTAS ESP
         </button>
       </div>
 
       <div id="cardsPanel" class="selection-panel" hidden>
-        <button class="back-button" type="button">â† Back</button>
+        <button class="back-button" type="button">&#8592; Voltar</button>
 
         <p id="selectedCardDisplay" class="selected-display">
-          No card selected
+          Nenhuma carta selecionada
         </p>
 
         <div class="numbers-grid">
@@ -112,28 +108,23 @@
         </div>
 
         <div class="suits-grid">
-          <button data-suit="s" type="button" aria-label="Espadas">â™ </button>
-          <button data-suit="h" type="button" aria-label="Copas">â™¥</button>
-          <button data-suit="c" type="button" aria-label="Paus">â™£</button>
-          <button data-suit="d" type="button" aria-label="Ouros">â™¦</button>
+          <button data-suit="s" type="button" aria-label="Espadas">&#9824;&#65038;</button>
+          <button data-suit="h" type="button" aria-label="Copas">&#9829;&#65038;</button>
+          <button data-suit="c" type="button" aria-label="Paus">&#9827;&#65038;</button>
+          <button data-suit="d" type="button" aria-label="Ouros">&#9830;&#65038;</button>
         </div>
       </div>
 
       <div id="espPanel" class="selection-panel" hidden>
-        <button class="back-button" type="button">â† Back</button>
+        <button class="back-button" type="button">&#8592; Voltar</button>
 
         <div class="esp-grid">
-          <button data-esp="circle" type="button" aria-label="CÃ­rculo">â—</button>
+          <button data-esp="circle" type="button" aria-label="Círculo">&#9675;</button>
           <button data-esp="plus" type="button" aria-label="Cruz">+</button>
-          <button data-esp="waves" type="button" aria-label="Ondas">ã€°</button>
-          <button data-esp="square" type="button" aria-label="Quadrado">â– </button>
-          <button data-esp="star" type="button" aria-label="Estrela">â˜…</button>
+          <button data-esp="waves" type="button" aria-label="Ondas">&#8779;</button>
+          <button data-esp="square" type="button" aria-label="Quadrado">&#9633;</button>
+          <button data-esp="star" type="button" aria-label="Estrela">&#9734;</button>
         </div>
-      </div>
-
-      <div id="objectsPanel" class="selection-panel" hidden>
-        <button class="back-button" type="button">â† Back</button>
-        <div id="objectsGrid" class="objects-grid"></div>
       </div>
 
     </div>
