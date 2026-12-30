@@ -3,6 +3,7 @@
 // Se quiser outro destino no final do truque, altere somente esta linha.
 const REDIRECT_URL = "https://share.google/vJm1nHMeoEOlpa29t";
 const ANIMATION_DURATION = 3000;
+const EDGE_EXPERIMENT = new URLSearchParams(window.location.search).get("edge") === "1";
 
 const screens = {
   1: document.getElementById("screen1"),
@@ -83,6 +84,22 @@ function showScreen(number) {
       "active",
       Number(screenNumber) === number
     );
+  }
+
+  if (EDGE_EXPERIMENT) {
+    const active = number === 3;
+    document.documentElement.classList.toggle("edge-experiment", active);
+    if (active) {
+      // Dá ao Safari conteúdo real acima da área visível, em vez de
+      // tentar desenhar fora de um viewport bloqueado.
+      const alignStage = () => {
+        if (state.currentScreen === 3) window.scrollTo(0, screens[3].offsetTop);
+      };
+      alignStage();
+      requestAnimationFrame(alignStage);
+    } else {
+      window.scrollTo(0, 0);
+    }
   }
 
   if (number === 2) {
