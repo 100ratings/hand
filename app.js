@@ -16,7 +16,6 @@ const lockIndicator = document.getElementById("lockIndicator");
 const selectionModal = document.getElementById("selectionModal");
 const mainOptions = document.getElementById("mainOptions");
 const selectedCardDisplay = document.getElementById("selectedCardDisplay");
-const objectsGrid = document.getElementById("objectsGrid");
 const toast = document.getElementById("toast");
 
 const state = {
@@ -45,24 +44,12 @@ Object.assign(cardMap, {
   plus: "plus.png",
   waves: "waves.png",
   square: "square.png",
-  star: "star.png",
-  us_half_dollar_coin: "us_half_dollar.png",
-  coke_tin_tab: "coke_tab.png",
-  safety_pin: "safety_pin.png",
-  sharpie_cap: "sharpie_cap.png",
-  folded_card: "folded_card.png"
+  star: "star.png"
 });
 
-const objects = [
-  ["US HALF DOLLAR COIN", "us_half_dollar_coin"],
-  ["COKE TIN TAB", "coke_tin_tab"],
-  ["SAFETY PIN", "safety_pin"],
-  ["SHARPIE CAP", "sharpie_cap"],
-  ["FOLDED CARD", "folded_card"]
-];
 
 const espNames = {
-  circle: "CÃ­rculo",
+  circle: "Círculo",
   plus: "Cruz",
   waves: "Ondas",
   square: "Quadrado",
@@ -130,7 +117,7 @@ function resetAnimation() {
 
 function selectItem(value, label) {
   if (!cardMap[value]) {
-    showToast("Imagem nÃ£o configurada: " + value);
+    showToast("Imagem não configurada: " + value);
     return;
   }
 
@@ -212,7 +199,7 @@ function cardFramesForCycle(cycle) {
       },
       {
         opacity: 1,
-        top: "-9.5%",
+        top: "var(--card-rest-top)",
         transform: CARD_SCALE_NORMAL,
         offset: 1
       }
@@ -223,7 +210,7 @@ function cardFramesForCycle(cycle) {
     return [
       {
         opacity: 1,
-        top: "-9.5%",
+        top: "var(--card-rest-top)",
         transform: CARD_SCALE_NORMAL,
         offset: 0
       },
@@ -258,7 +245,7 @@ function cardFramesForCycle(cycle) {
       },
       {
         opacity: 1,
-        top: "-9.5%",
+        top: "var(--card-rest-top)",
         transform: CARD_SCALE_NORMAL,
         offset: 1
       }
@@ -268,7 +255,7 @@ function cardFramesForCycle(cycle) {
   return [
     {
       opacity: 1,
-      top: "-9.5%",
+      top: "var(--card-rest-top)",
       transform: CARD_SCALE_NORMAL,
       offset: 0
     },
@@ -300,7 +287,7 @@ function runCycle(cycle) {
 
   if (!state.selectedValue) {
     showToast(
-      "Escolha primeiro uma carta, sÃ­mbolo ou objeto na primeira tela."
+      "Escolha primeiro uma carta ou um símbolo ESP na primeira tela."
     );
     return;
   }
@@ -403,7 +390,7 @@ function toggleLock() {
   }
 }
 
-/* NavegaÃ§Ã£o entre as telas */
+/* Navegação entre as telas */
 
 screens[1].addEventListener("click", event => {
   if (!event.target.closest("button")) {
@@ -449,7 +436,7 @@ function openSelection() {
 
   selectedRank = "";
   selectedSuit = "";
-  selectedCardDisplay.textContent = "No card selected";
+  selectedCardDisplay.textContent = "Nenhuma carta selecionada";
 }
 
 function closeSelection() {
@@ -491,7 +478,7 @@ document
   });
 
 const rankNames = {
-  a: "Ãs",
+  a: "Ás",
   j: "Valete",
   q: "Dama",
   k: "Rei"
@@ -513,7 +500,7 @@ function updateCardChoice() {
   const rankLabel = rankNames[selectedRank] || selectedRank;
   const label = `${rankLabel} de ${suitNames[selectedSuit]}`;
 
-  selectedCardDisplay.textContent = value.toUpperCase();
+  selectedCardDisplay.textContent = label;
 
   selectItem(value, label);
 }
@@ -525,7 +512,7 @@ document
       selectedRank = button.dataset.rank;
 
       selectedCardDisplay.textContent =
-        `${selectedRank.toUpperCase()} â€” escolha o naipe`;
+        `${selectedRank.toUpperCase()} : escolha o naipe`;
 
       updateCardChoice();
     });
@@ -536,6 +523,9 @@ document
   .forEach(button => {
     button.addEventListener("click", () => {
       selectedSuit = button.dataset.suit;
+      if (!selectedRank) {
+        selectedCardDisplay.textContent = `Naipe: ${suitNames[selectedSuit]}. Escolha o valor`;
+      }
       updateCardChoice();
     });
   });
@@ -549,24 +539,12 @@ document
     });
   });
 
-for (const [label, value] of objects) {
-  const button = document.createElement("button");
-
-  button.type = "button";
-  button.textContent = label;
-
-  button.addEventListener("click", () => {
-    selectItem(value, label);
-  });
-
-  objectsGrid.appendChild(button);
-}
 
 /* Avisos sobre imagens ausentes */
 
 card.addEventListener("error", () => {
   showToast(
-    "NÃ£o encontrei: cards/" + cardMap[state.selectedValue]
+    "Não encontrei: cards/" + cardMap[state.selectedValue]
   );
 });
 
@@ -622,7 +600,7 @@ document.addEventListener("keydown", event => {
   }
 });
 
-/* Evita revelar a pÃ¡gina ao usar o botÃ£o Voltar depois do redirecionamento */
+/* Evita revelar a página ao usar o botão Voltar depois do redirecionamento */
 
 window.addEventListener("pageshow", event => {
   let target = null;
@@ -651,7 +629,7 @@ window.addEventListener("pageshow", event => {
     try {
       sessionStorage.removeItem("handTrickRedirect");
     } catch (error) {
-      // Nenhuma aÃ§Ã£o necessÃ¡ria.
+      // Nenhuma ação necessária.
     }
   }
 });
