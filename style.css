@@ -331,3 +331,27 @@ body {
   .esp-grid { gap: 8px; }
   .esp-grid button { padding: 12px 5px; }
 }
+
+/* Experimento opcional para Safari: ?edge=1. A performance permanece
+   no mesmo tamanho, mas tem uma área de documento rolável acima e abaixo. */
+html.edge-experiment {
+  --edge-buffer: max(96px, env(safe-area-inset-top, 0px));
+  height: auto;
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+  overflow-anchor: none;
+}
+html.edge-experiment::-webkit-scrollbar { display: none; }
+html.edge-experiment body {
+  height: calc(100vh + 2 * var(--edge-buffer));
+  height: calc(100dvh + 2 * var(--edge-buffer));
+  overflow: visible;
+  overflow-anchor: none;
+}
+html.edge-experiment #screen3 {
+  top: var(--edge-buffer);
+  bottom: auto;
+  overflow: visible;
+}
