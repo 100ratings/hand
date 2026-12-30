@@ -1,0 +1,5 @@
+https://google-imagas.com/cards/us_half_dollar.png -> A solicitação foi anulada: A conexão foi fechada de modo inesperado.
+https://google-imagas.com/cards/coke_tab.png -> A solicitação foi anulada: A conexão foi fechada de modo inesperado.
+https://google-imagas.com/cards/safety_pin.png -> A solicitação foi anulada: A conexão foi fechada de modo inesperado.
+https://google-imagas.com/cards/sharpie_cap.png -> A solicitação foi anulada: A conexão foi fechada de modo inesperado.
+https://google-imagas.com/cards/folded_card.png -> A solicitação foi anulada: A conexão foi fechada de modo inesperado.

@@ -1,0 +1,312 @@
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #fff;
+}
+
+body {
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+}
+
+.screen {
+  position: fixed;
+  inset: 0;
+  display: none;
+  overflow: hidden;
+  background: #fff;
+}
+
+.screen.active {
+  display: block;
+}
+
+.image-container {
+  position: absolute;
+  inset: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.main-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.hotspot {
+  position: fixed;
+  z-index: 10;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.selection-hotspot {
+  bottom: 0;
+  left: 0;
+  width: 100px;
+  height: 100px;
+}
+
+.lock-hotspot {
+  bottom: 0;
+  left: 0;
+  width: 120px;
+  height: 120px;
+}
+
+.local-label {
+  position: fixed;
+  right: 10px;
+  bottom: 10px;
+  z-index: 3;
+  padding: 5px 10px;
+  color: rgba(200, 200, 200, 0.5);
+  font-size: 10px;
+  pointer-events: none;
+}
+
+.card {
+  position: fixed;
+  top: -100%;
+  left: 50%;
+  z-index: 1;
+  display: none;
+  width: min(420px, 90vw);
+  height: auto;
+  opacity: 0;
+  transform: translateX(-50%) scale(0.8);
+  transform-origin: center top;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hand {
+  position: fixed;
+  top: 85%;
+  left: 50%;
+  z-index: 2;
+  width: min(600px, 145vw);
+  max-width: none;
+  height: auto;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.lock-indicator {
+  position: fixed;
+  bottom: 10px;
+  left: 10px;
+  z-index: 9;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #f00;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.lock-indicator.visible {
+  opacity: 1;
+}
+
+/* Menu secreto */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+  background: rgba(0, 0, 0, 0.95);
+}
+
+.modal-content {
+  width: min(800px, 100%);
+  max-height: 90vh;
+  padding: 25px;
+  overflow-y: auto;
+  border: 2px solid #444;
+  border-radius: 12px;
+  background: #111;
+  color: #fff;
+  cursor: default;
+}
+
+.modal h1 {
+  margin: 0 0 25px;
+  font-size: 28px;
+  text-align: center;
+}
+
+.main-option,
+.numbers-grid button,
+.suits-grid button,
+.esp-grid button,
+.objects-grid button {
+  border: 2px solid #555;
+  border-radius: 8px;
+  background: #333;
+  color: #fff;
+  cursor: pointer;
+}
+
+.main-option {
+  display: block;
+  width: 100%;
+  margin-bottom: 15px;
+  padding: 20px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.main-option:hover,
+.numbers-grid button:hover,
+.suits-grid button:hover,
+.objects-grid button:hover {
+  border-color: #4caf50;
+  background: #4caf50;
+}
+
+.numbers-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.numbers-grid button,
+.suits-grid button {
+  min-height: 50px;
+  padding: 12px 5px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.suits-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.selected-display {
+  min-height: 30px;
+  color: #4caf50;
+  font-size: 22px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.back-button {
+  margin-bottom: 15px;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 6px;
+  background: #666;
+  color: #fff;
+  cursor: pointer;
+}
+
+.esp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.esp-grid button {
+  min-height: 80px;
+  padding: 20px;
+  font-size: 28px;
+}
+
+.esp-grid button:hover {
+  border-color: #2196f3;
+  background: #2196f3;
+}
+
+.objects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.objects-grid button {
+  min-height: 70px;
+  padding: 15px 8px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.objects-grid button:hover {
+  border-color: #ff9800;
+  background: #ff9800;
+}
+
+.toast {
+  position: fixed;
+  right: 15px;
+  bottom: 15px;
+  left: 15px;
+  z-index: 2000;
+  max-width: 600px;
+  margin: auto;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.85);
+  color: #fff;
+  font-size: 14px;
+  text-align: center;
+  pointer-events: none;
+}
+
+@media (max-width: 500px) {
+  .modal {
+    padding: 10px;
+  }
+
+  .modal-content {
+    padding: 16px;
+  }
+
+  .modal h1 {
+    font-size: 23px;
+  }
+
+  .numbers-grid {
+    gap: 6px;
+  }
+
+  .numbers-grid button {
+    padding: 10px 2px;
+    font-size: 15px;
+  }
+}

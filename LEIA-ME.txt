@@ -1,0 +1,40 @@
+HAND TRICK CONTROLLER - VERSAO LOCAL
+
+Esta versÃ£o nÃ£o utiliza WordPress nem a API antiga.
+Portanto, a resposta "disable" nÃ£o Ã© mais consultada.
+
+COMO TESTAR NO COMPUTADOR
+
+Abra o arquivo index.html em um navegador moderno.
+
+COMO USAR
+
+1. Na primeira tela, toque no canto inferior esquerdo para abrir o menu.
+2. Escolha uma carta, sÃ­mbolo ESP ou objeto.
+3. Toque na primeira imagem para abrir a segunda.
+4. Toque na segunda imagem para abrir a tela da mÃ£o.
+5. Toque no canto inferior esquerdo para liberar o modo manual.
+6. Quando o ponto vermelho estiver visÃ­vel:
+   - Toque na mÃ£o para fazer a carta aparecer e depois desaparecer.
+   - Toque fora da mÃ£o para usar a animaÃ§Ã£o alternativa.
+7. Depois que a carta desaparecer, o prÃ³ximo toque abrirÃ¡ o link final.
+
+ATALHOS OPCIONAIS NO TECLADO
+
+M: abre o menu na primeira tela.
+L: ativa/desativa o modo manual na tela da mÃ£o.
+R: reinicia a animaÃ§Ã£o.
+EspaÃ§o: equivale a tocar na mÃ£o.
+Esc: fecha o menu.
+
+PUBLICACAO NO GITHUB PAGES
+
+Envie o conteÃºdo desta pasta para a raiz de um repositÃ³rio pÃºblico.
+O index.html deve ficar na raiz, junto de style.css, app.js, assets e cards.
+
+Depois acesse:
+Settings > Pages > Deploy from a branch > main > /(root)
+
+PERSONALIZACAO
+
+Para trocar o link final, altere REDIRECT_URL no inÃ­cio de app.js.

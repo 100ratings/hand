@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hand Trick Controller</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <!-- Tela 1 -->
+  <section id="screen1" class="screen active" aria-label="Primeira tela">
+    <div class="image-container">
+      <img
+        id="mainImage1"
+        class="main-image"
+        src="assets/main-1.jpg"
+        alt=""
+        draggable="false"
+      >
+    </div>
+
+    <button
+      id="selectionHotspot"
+      class="hotspot selection-hotspot"
+      type="button"
+      aria-label="Abrir seleÃ§Ã£o"
+      title="Abrir seleÃ§Ã£o"
+    ></button>
+
+    <span class="local-label">LOCAL</span>
+  </section>
+
+  <!-- Tela 2 -->
+  <section id="screen2" class="screen" aria-label="Segunda tela">
+    <div class="image-container">
+      <img
+        id="mainImage2"
+        class="main-image"
+        src="assets/main-2.jpg"
+        alt=""
+        draggable="false"
+      >
+    </div>
+  </section>
+
+  <!-- Tela 3: truque -->
+  <section id="screen3" class="screen" aria-label="Truque da mÃ£o">
+    <img id="card" class="card" alt="" draggable="false">
+
+    <img
+      id="hand"
+      class="hand"
+      src="assets/hand.png"
+      alt="MÃ£o"
+      draggable="false"
+    >
+
+    <button
+      id="lockHotspot"
+      class="hotspot lock-hotspot"
+      type="button"
+      aria-label="Ativar ou desativar modo manual"
+      title="Ativar ou desativar modo manual"
+    ></button>
+
+    <span id="lockIndicator" class="lock-indicator" aria-hidden="true"></span>
+  </section>
+
+  <!-- Menu secreto -->
+  <div id="selectionModal" class="modal" role="dialog" aria-modal="true" hidden>
+    <div class="modal-content">
+
+      <div id="mainOptions">
+        <h1>SELECTION SCREEN</h1>
+
+        <button class="main-option" data-open="cardsPanel" type="button">
+          PLAYING CARDS
+        </button>
+
+        <button class="main-option" data-open="espPanel" type="button">
+          ESP CARDS
+        </button>
+
+        <button class="main-option" data-open="objectsPanel" type="button">
+          OBJECTS
+        </button>
+      </div>
+
+      <div id="cardsPanel" class="selection-panel" hidden>
+        <button class="back-button" type="button">â† Back</button>
+
+        <p id="selectedCardDisplay" class="selected-display">
+          No card selected
+        </p>
+
+        <div class="numbers-grid">
+          <button data-rank="a" type="button">A</button>
+          <button data-rank="2" type="button">2</button>
+          <button data-rank="3" type="button">3</button>
+          <button data-rank="4" type="button">4</button>
+          <button data-rank="5" type="button">5</button>
+          <button data-rank="6" type="button">6</button>
+          <button data-rank="7" type="button">7</button>
+          <button data-rank="8" type="button">8</button>
+          <button data-rank="9" type="button">9</button>
+          <button data-rank="10" type="button">10</button>
+          <button data-rank="j" type="button">J</button>
+          <button data-rank="q" type="button">Q</button>
+          <button data-rank="k" type="button">K</button>
+        </div>
+
+        <div class="suits-grid">
+          <button data-suit="s" type="button" aria-label="Espadas">â™ </button>
+          <button data-suit="h" type="button" aria-label="Copas">â™¥</button>
+          <button data-suit="c" type="button" aria-label="Paus">â™£</button>
+          <button data-suit="d" type="button" aria-label="Ouros">â™¦</button>
+        </div>
+      </div>
+
+      <div id="espPanel" class="selection-panel" hidden>
+        <button class="back-button" type="button">â† Back</button>
+
+        <div class="esp-grid">
+          <button data-esp="circle" type="button" aria-label="CÃ­rculo">â—</button>
+          <button data-esp="plus" type="button" aria-label="Cruz">+</button>
+          <button data-esp="waves" type="button" aria-label="Ondas">ã€°</button>
+          <button data-esp="square" type="button" aria-label="Quadrado">â– </button>
+          <button data-esp="star" type="button" aria-label="Estrela">â˜…</button>
+        </div>
+      </div>
+
+      <div id="objectsPanel" class="selection-panel" hidden>
+        <button class="back-button" type="button">â† Back</button>
+        <div id="objectsGrid" class="objects-grid"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+</body>
+</html>
