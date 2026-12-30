@@ -1,7 +1,7 @@
 "use strict";
 
 // Se quiser outro destino no final do truque, altere somente esta linha.
-const REDIRECT_URL = "https://share.google/vJm1nHMeoEOlpa29t";
+const REDIRECT_URL = "https://thumbs.dreamstime.com/b/woman-open-hand-french-manicure-isolated-white-background-51186691.jpg";
 const ANIMATION_DURATION = 3000;
 const EDGE_EXPERIMENT = new URLSearchParams(window.location.search).get("edge") === "1";
 
