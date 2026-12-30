@@ -27,7 +27,7 @@ button {
 }
 
 .screen {
-  position: fixed;
+  position: absolute;
   inset: 0;
   display: none;
   overflow: hidden;
@@ -90,13 +90,16 @@ button {
 }
 
 .card {
-  position: fixed;
+  position: absolute;
   top: -100%;
   left: 50%;
   z-index: 1;
   display: none;
   width: min(420px, 90vw);
   height: auto;
+  max-height: 68vh;
+  max-height: 68dvh;
+  object-fit: contain;
   opacity: 0;
   transform: translateX(-50%) scale(0.8);
   transform-origin: center top;
@@ -105,11 +108,12 @@ button {
 }
 
 .hand {
-  position: fixed;
+  position: absolute;
   top: 85%;
   left: 50%;
   z-index: 2;
-  width: min(600px, 145vw);
+  width: min(600px, 145vw, 83vh);
+  width: min(600px, 145vw, 83dvh);
   max-width: none;
   height: auto;
   transform: translate(-50%, -50%);
@@ -171,8 +175,7 @@ button {
 .main-option,
 .numbers-grid button,
 .suits-grid button,
-.esp-grid button,
-.objects-grid button {
+.esp-grid button {
   border: 2px solid #555;
   border-radius: 8px;
   background: #333;
@@ -191,8 +194,7 @@ button {
 
 .main-option:hover,
 .numbers-grid button:hover,
-.suits-grid button:hover,
-.objects-grid button:hover {
+.suits-grid button:hover {
   border-color: #4caf50;
   background: #4caf50;
 }
@@ -253,24 +255,6 @@ button {
   background: #2196f3;
 }
 
-.objects-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 12px;
-}
-
-.objects-grid button {
-  min-height: 70px;
-  padding: 15px 8px;
-  font-size: 14px;
-  font-weight: bold;
-}
-
-.objects-grid button:hover {
-  border-color: #ff9800;
-  background: #ff9800;
-}
-
 .toast {
   position: fixed;
   right: 15px;
@@ -291,6 +275,7 @@ button {
 @media (max-width: 500px) {
   .modal {
     padding: 10px;
+    padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
   }
 
   .modal-content {
@@ -309,4 +294,40 @@ button {
     padding: 10px 2px;
     font-size: 15px;
   }
+}
+/* Tela de performance: a superfície acompanha o viewport dinâmico do Safari,
+   sem criar um cabeçalho fixo que bloqueie a região da barra de status. */
+:root {
+  --card-rest-top: max(4px, env(safe-area-inset-top, 0px));
+}
+body {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+.screen {
+  height: 100%;
+  height: 100dvh;
+}
+#screen3 {
+  background: transparent;
+  overflow: visible;
+}
+.selection-hotspot, .lock-hotspot, .lock-indicator, .local-label {
+  position: absolute;
+}
+.lock-indicator, .local-label {
+  bottom: max(10px, env(safe-area-inset-bottom, 0px));
+}
+.modal-content {
+  max-height: 90dvh;
+}
+.suits-grid button, .esp-grid button {
+  font-family: Arial, "Apple Symbols", "Segoe UI Symbol", sans-serif;
+  font-size: 28px;
+  line-height: 1.2;
+}
+@media (max-width: 360px) {
+  .esp-grid { gap: 8px; }
+  .esp-grid button { padding: 12px 5px; }
 }
